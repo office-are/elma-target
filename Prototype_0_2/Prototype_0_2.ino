@@ -202,6 +202,9 @@ void setup() {
     // 1. 初期化
     NimBLEDevice::init("PD-Ctrl");
 
+    // 全体（接続中・スキャン等）の送信出力を最大化
+    // NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+
     NimBLEServer* pServer = NimBLEDevice::createServer();
     pServer->setCallbacks(new ServerCallbacks());
     NimBLEService* pService = pServer->createService(SERVICE_UUID);
