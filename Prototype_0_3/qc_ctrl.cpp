@@ -48,7 +48,7 @@ float readVoltage(uint16_t Vread){
     Vdc = 3.2;
   }
   */
-  // for ESP32-S3
+  // for ESP32-S3set_DP
   // https://docs.espressif.com/projects/esp-idf/en/release-v4.4/esp32s3/api-reference/peripherals/adc.html
   Vdc = 0.03 + ((float)Vread / 4096) * 3.3;
   return Vdc;
@@ -116,30 +116,36 @@ bool set_VBUS(uint8_t mode){
   QC_MODE = mode;
   switch(mode){
   case QC_5V:
+    Serial.printf("Mode:5V\n");
     set_DP(QC_600mV);
     set_DM(QC_0V);
     VBUS_VAL = 5000;
     break;
   case QC_9V:
+    Serial.printf("Mode:9V\n");
     set_DP(QC_3300mV);
     set_DM(QC_600mV);
     VBUS_VAL = 9000;
     break;
   case QC_12V:
+    Serial.printf("Mode:12V\n");
     set_DP(QC_600mV);
     set_DM(QC_600mV);
     VBUS_VAL = 12000;
     break;
   case QC_20V:
+    Serial.printf("Mode:20V\n");
     set_DP(QC_3300mV);
     set_DM(QC_3300mV);
     VBUS_VAL = 20000;
     break;
   case QC_VAR:
+    Serial.printf("Mode:VAR\n");
     set_DP(QC_600mV);
     set_DM(QC_3300mV);
     break;
   default:
+    Serial.printf("Mode:else\n");
     set_DP(QC_600mV);
     set_DM(QC_0V);
     VBUS_VAL = 5000;
@@ -302,10 +308,10 @@ uint8_t setup3() {
 }
 
 void  setup2() {
-  set_VBUS(QC_9V);
-  delay(100);
+//  set_VBUS(QC_9V);
+//  delay(100);
   set_VBUS(QC_VAR);
-  delay(100);
+//  delay(100);
 }
 
 //
@@ -314,11 +320,6 @@ void  setup2() {
 //
 uint8_t setup_qc_ctrl(void) {
   Serial.println("Starting QC...");
-
-  pinMode(13, INPUT);
-  pinMode(12, INPUT);
-
-
 
   // VBUS OUTPUTをOFFにする
 //  pinMode(OUT_EN, OUTPUT);
@@ -329,45 +330,10 @@ uint8_t setup_qc_ctrl(void) {
   HOST_TYPE = QC3;
   Serial.print("Charger type: ");
 
-  switch(HOST_TYPE){
-  case BC_NA:
-    Serial.println("No charging port");
-    // NAの時はLEDを黄色にする
-//    FastLED.show();
-    delay(100);
-    break;
-  case BC_DCP:
-    Serial.println("USB BC1.2 DCP");
-    // BC_DCPの時はLEDを橙色にする
-//    FastLED.show();
-    delay(100);
-    break;
-  case QC3:
-    Serial.println("QC3.0");
-    // 以下、Continuous Mode (可変モード)への移行シーケンス)
-    pinMode(DM_H, INPUT);
-    pinMode(DM_L, INPUT);
-    set_DP(QC_600mV);
-    delay(1500);
-    pinMode(DM_H, OUTPUT);
-    pinMode(DM_L, OUTPUT);
-    set_DM(QC_3300mV);
-    delay(100);
-    VBUS_VAL = 5000;
-  /*
-    // 初期値は5Vに設定
-    set_VBUS(QC_5V);
-    delay(100);
-  */
-    break;
-  default:
-    Serial.println("Unknown");
-    // 不明の時はLEDを黄色にする
-//    FastLED.show();
-    delay(10);
-    break;
-  }
-  setup2();
+  Serial.println("QC3.0");
+  set_VBUS(QC_VAR);
+  delay(300);
+
   VBUS_VAL = 5000;
   uint8_t result = setup3();
   qc_output_ctrl(HIGH);

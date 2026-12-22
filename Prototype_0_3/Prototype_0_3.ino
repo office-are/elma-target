@@ -197,7 +197,15 @@ unsigned long currentMillis;
 uint8_t led_state;
 void setup() {
     Serial.begin(115200);
-    delay(2000);
+    // ESP32-C6 の USB 端子を HI-Z に
+    pinMode(13, INPUT);
+    pinMode(12, INPUT);
+
+    // Continuous Mode (可変モード)への移行シーケンス、1.5s の wait が必要なので最初にやる
+    set_DM(QC_HIZ);
+    set_DP(QC_600mV);
+    delay(1500);
+
     // LED を接続したポートを出力モードに設定
     pinMode(LED_PIN, OUTPUT);
     currentMillis = millis();

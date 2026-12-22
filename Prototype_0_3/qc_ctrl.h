@@ -53,6 +53,8 @@
 extern uint8_t setup_qc_ctrl(void);
 extern void qc_output_ctrl(uint8_t state);
 extern void setQCVoltage(uint8_t voltage);
+extern void set_DM(uint8_t state);
+extern void set_DP(uint8_t state);
 
 extern uint8_t get_volt(void);
 extern uint8_t get_output(void);
