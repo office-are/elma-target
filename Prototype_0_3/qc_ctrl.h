@@ -50,6 +50,8 @@
 #define VOLT_MAX     120   // 12V
 #define VOLT_MIN      80   //  8V
 
+extern volatile bool output_status;
+
 extern uint8_t setup_qc_ctrl(void);
 extern void qc_output_ctrl(uint8_t state);
 extern void setQCVoltage(uint8_t voltage);

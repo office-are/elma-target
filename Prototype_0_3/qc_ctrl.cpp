@@ -1,6 +1,7 @@
 // #include <FastLED.h>
 #include <Preferences.h>
 #include "qc_ctrl.h"
+#include "Prototype_0_3.h"
 
 // ADCの読み出し値
 uint16_t DP_VAL;
@@ -10,6 +11,11 @@ uint16_t DM_VAL;
 bool isOn = false;
 // 連続モードフラグ
 bool isQcVal = false;
+
+// 出力:
+//  LOW - 5V
+//  HIGH - 設定値
+volatile bool output_status = LOW;
 
 int butStatus = 0;
 int volt = 0;
@@ -344,6 +350,14 @@ void  qc_output_ctrl(uint8_t state)
 {
   set_output(state);
 //  digitalWrite(OUT_EN, state);
+  if (state != output_status) {
+    if (state == LOW) {
+      setQCVoltage(50);
+    } else {
+      setQCVoltage(nowVoltage);
+    }
+    output_status = state;
+  }
 }
 
 void setQCVoltage(uint8_t voltage)

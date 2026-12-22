@@ -57,7 +57,6 @@ volatile static uint8_t newVoltage;
 
 volatile static uint8_t adv_change = 0;
 
-
 // PPS電圧設定
 void setPPSVoltage(float voltage) {
   // 電圧を0.1V単位に変換
@@ -323,7 +322,9 @@ void loop() {
         }
     }
 
-    setQCVoltage(newVoltage);
+    if (output_status == HIGH) {
+        setQCVoltage(newVoltage);
+    }
     if (0 != adv_change) {
         adv_change = 0;
         updateAdvData();
